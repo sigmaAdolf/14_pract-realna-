@@ -1,0 +1,50 @@
+@startuml
+left to right direction
+skinparam style strictuml
+
+' Системная граница
+rectangle "Интернет-магазин" {
+  
+  ' Прецеденты
+  usecase "Поиск товаров" as UC1
+  usecase "Добавить в корзину" as UC2
+  usecase "Оформить заказ" as UC3
+  usecase "Оплатить заказ" as UC4
+  usecase "Управлять каталогом" as UC5
+  usecase "Войти в систему" as UC6
+  usecase "Отменить заказ" as UC7
+  usecase "Проверить статус платежа" as UC8
+  
+  ' Include-отношения
+  UC3 ..> UC2 : <<include>>
+  UC4 ..> UC8 : <<include>>
+  
+  ' Extend-отношение
+  UC7 ..> UC3 : <<extend>>
+}
+
+' Акторы
+actor "Покупатель" as Customer
+actor "Администратор" as Admin
+actor "Платёжная система" as PaymentSystem
+
+' Generalization для акторов (Администратор – частный случай Покупателя)
+Admin -up-|> Customer
+
+' Ассоциации для Покупателя
+Customer --> UC1
+Customer --> UC2
+Customer --> UC3
+Customer --> UC7
+Customer --> UC6
+
+' Ассоциации для Администратора
+Admin --> UC5
+
+' Ассоциации для Платёжной системы
+PaymentSystem --> UC8
+
+' Дополнительная ассоциация (для полноты)
+Customer --> UC4
+
+@enduml
